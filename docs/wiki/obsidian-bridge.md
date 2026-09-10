@@ -12,7 +12,7 @@ Intent: write in Obsidian, mark a note as publishable, and it shows up on the bl
 - [ ] Decide the publish marker: a tag (`#publish`), a frontmatter field (`publish: true`), or a folder (`Blog/`). Frontmatter is the most explicit; tag is the least friction.
 - [ ] Decide which vault. Not MAGI unless the User says so — a dedicated notes folder or the `necoconeco` docs vault.
 - [ ] Sync path: Syncthing already replicates vaults to sakaki. Confirm the chosen folder is in a synced share and lands at a known path.
-- [ ] Scanner: a small script (Python or a Rune/Melete skill) that walks the synced folder, picks notes carrying the marker, and converts them → `src/content/blog/<slug>.md`: rewrite wikilinks (`[[…]]`) to site links, copy referenced images into `src/assets/`, map frontmatter (title, date, tags, draft).
+- [ ] Scanner: a small script (Python or a Rune/Melete skill) that walks the synced folder, picks notes carrying the marker, and converts them → `src/content/blog/<slug>.md`: rewrite Obsidian double-bracket wikilinks to site links, copy referenced images into `src/assets/`, map frontmatter (title, date, tags, draft).
 - [ ] Idempotent: same note → same file; a removed marker → file deleted (unpublish).
 - [ ] Trigger: systemd timer on sakaki (e.g. every 15 min) — or Melete `schedule_recurring` if the scan should run as a dispatched job.
 - [ ] Commit + push to the site repo only when something changed.
