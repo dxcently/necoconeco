@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const projects = await getCollection('projects');
+---
+<Base title="projects">
+  <ul class="grid gap-4 md:grid-cols-2">
+    {projects.map((p) => (
+      <li id={p.id} class="glass p-4">
+        <h2 class="font-semibold">{p.data.title}</h2>
+        <p class="text-sm opacity-80">{p.data.summary}</p>
+        {p.data.url && <a class="text-sm underline" href={p.data.url}>open</a>}
+      </li>
+    ))}
+  </ul>
+</Base>

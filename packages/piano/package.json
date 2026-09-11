@@ -1,0 +1,9 @@
+{
+  "name": "@necoconeco/piano",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Svelte 5 piano island: keys, octave switch, Web Audio, MIDI. Emits note events; knows nothing about portals.",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "peerDependencies": { "svelte": "catalog:" }
+}

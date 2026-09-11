@@ -1,0 +1,26 @@
+{
+  "name": "@necoconeco/site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "catalog:",
+    "@astrojs/svelte": "catalog:",
+    "svelte": "catalog:",
+    "tailwindcss": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@necoconeco/glass": "workspace:*",
+    "@necoconeco/piano": "workspace:*"
+  },
+  "devDependencies": {
+    "@astrojs/check": "catalog:",
+    "typescript": "catalog:",
+    "@necoconeco/config": "workspace:*"
+  }
+}

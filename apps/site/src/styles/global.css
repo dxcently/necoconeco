@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "@necoconeco/glass";
+
+@theme {
+  --color-sky-aero: #7ecbff;
+  --color-sky-pale: #c9f0ff;
+  --color-grass-aero: #8ee37a;
+  --color-grass-deep: #2fa84f;
+  --color-sun: #fff3b0;
+  --font-sans: "Nunito Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}

@@ -7,7 +7,7 @@ created: 2026-09-10
 
 Each step ships something visible. Nothing below depends on a step after it.
 
-1. **Scaffold** — monorepo per [[wiki/architecture/monorepo|architecture/monorepo]]: pnpm workspace + catalog, `apps/site` (Astro 7 + Svelte 5 + Tailwind v4, static output, empty pages `/`, `/blog`, `/projects`, `/about`), empty `packages/{glass,piano,config}`, `tools/obsidian-bridge` stub. First commit.
+1. ~~**Scaffold**~~ ✅ 2026-09-10 — monorepo per [[wiki/architecture/monorepo|architecture/monorepo]]: pnpm workspace + catalog, `apps/site` (Astro 7 + Svelte 5 + Tailwind v4, static output, empty pages `/`, `/blog`, `/projects`, `/about`), empty `packages/{glass,piano,config}`, `tools/obsidian-bridge` stub. First commit.
 2. **Glass primitives** — `packages/glass`: tier-1 frost classes and the shared SVG refraction filter with `@supports` fallback. A styleguide page at `/dev/glass` to eyeball them.
 3. **Aero background** — layered gradient/bubble/flare backdrop with CSS scroll-driven parallax. `prefers-reduced-motion` respected.
 4. **Piano v1** — `packages/piano`, Svelte island: one octave, mouse + computer-keyboard input, Web Audio synth voice, mute. No portals yet.

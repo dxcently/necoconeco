@@ -1,0 +1,23 @@
+{
+  "name": "necoconeco",
+  "private": true,
+  "workspaces": {
+    "packages": ["apps/*", "packages/*", "tools/*"],
+    "catalog": {
+      "astro": "^7.3.2",
+      "@astrojs/svelte": "^9.0.1",
+      "@astrojs/check": "^0.9.4",
+      "svelte": "^5.57.0",
+      "tailwindcss": "^4.3.3",
+      "@tailwindcss/vite": "^4.3.3",
+      "typescript": "^6.0.3"
+    }
+  },
+  "scripts": {
+    "dev": "bun run --filter @necoconeco/site dev",
+    "build": "bun run --filter @necoconeco/site build",
+    "preview": "bun run --filter @necoconeco/site preview",
+    "check": "bun run --filter @necoconeco/site check",
+    "bridge": "bun run --filter @necoconeco/obsidian-bridge run"
+  }
+}

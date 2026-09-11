@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="blog">
+  <ul class="space-y-3">
+    {posts.map((p) => (
+      <li class="glass p-4">
+        <a href={`/blog/${p.id}`} class="font-semibold">{p.data.title}</a>
+        <time class="ml-3 text-sm opacity-70">{p.data.date.toISOString().slice(0, 10)}</time>
+      </li>
+    ))}
+  </ul>
+</Base>

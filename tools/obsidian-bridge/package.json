@@ -1,0 +1,8 @@
+{
+  "name": "@necoconeco/obsidian-bridge",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Scans a synced Obsidian folder for notes marked to publish and writes them into apps/site/src/content. Runs on a timer on sakaki; never a build dependency of the site.",
+  "type": "module",
+  "scripts": { "run": "bun src/index.ts" }
+}
