@@ -18,15 +18,6 @@ const me = {
     { icon: 'github', href: 'https://github.com/dxcently', text: 'github.com/dxcently' },
     { icon: 'linkedin', href: 'https://www.linkedin.com/in/khoa-ho-9820a3350', text: 'in/khoa-ho' },
   ],
-  projects: [
-    {
-      title: 'Minerva — FAU CSC cyber range',
-      body: 'Authentik SSO, Caddy redirects, Headscale mesh. NixOS nodes deploy themselves from git via comin.',
-      tags: ['authentik', 'caddy', 'headscale', 'nixos', 'comin'],
-      href: 'https://minerva-csc.club',
-    },
-  ],
-  slots: 2,
 };
 
 const icons: Record<string, string> = {
@@ -80,34 +71,6 @@ const icons: Record<string, string> = {
               <ul class="beliefs">{me.beliefs.map((b) => <li>{b}</li>)}</ul>
             </div>
             <img class="photo mountain" src="/me/mountain.webp" width="1200" height="878" loading="lazy" alt={`${me.name} on a mountain overlook`} />
-          </div>
-
-          <div class="cards">
-            {[...me.projects, ...Array.from({ length: me.slots }, () => null)].map((p) => {
-              const Tag = p ? 'a' : 'div';
-              return (
-                <Tag class:list={['portal', { empty: !p }]} href={p?.href}>
-                  <span class="pl base"></span>
-                  <span class="pl band l"><span></span></span>
-                  <span class="pl band r"><span></span></span>
-                  <span class="pl fringe l"></span>
-                  <span class="pl fringe r"></span>
-                  <span class="pl sheen"></span>
-                  <span class="pl glow"></span>
-                  {p ? (
-                    <span class="content">
-                      <h2 class="glass-text portal-title">{p.title}</h2>
-                      <span class="mini-well">
-                        <span class="body-text">{p.body}</span>
-                        <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
-                      </span>
-                    </span>
-                  ) : (
-                    <span class="content soon">coming soon</span>
-                  )}
-                </Tag>
-              );
-            })}
           </div>
         </section>
       </div>
@@ -229,58 +192,6 @@ const icons: Record<string, string> = {
   .beliefs li::before { content: '◆'; position: absolute; left: 0; font-size: 9px; top: 5px; color: #2fa84f; }
   a { color: #1c5a32; text-decoration-color: rgb(28 90 50 / .35); text-underline-offset: 3px; }
 
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--rim); }
-
-  /* Portal glass, the 1a recipe from the design sheet: blurred tile,
-     stretched edge bands, red/blue fringes, a diagonal sheen, top-lit glow. */
-  .portal {
-    position: relative; overflow: hidden; display: block; min-height: 150px;
-    border-radius: 16px; color: inherit; text-decoration: none; isolation: isolate;
-    box-shadow:
-      0 1px 0 rgb(255 255 255 / .5) inset, 0 0 0 1px rgb(255 255 255 / .62) inset,
-      0 18px 34px -12px rgb(35 60 40 / .45), 0 2px 6px rgb(35 60 40 / .2);
-  }
-  .pl { position: absolute; inset: 0; pointer-events: none; }
-  .base, .band > span {
-    background: url(/wallpapers/azumanga_tile.png) 0 0 / 448px 330px repeat;
-  }
-  .base { filter: blur(1.5px) saturate(1.35) contrast(1.06); transform: scaleX(1.03); }
-  .band { width: 38px; overflow: hidden; }
-  .band.l { right: auto; mask-image: linear-gradient(90deg, #000, rgb(0 0 0 / .6) 50%, transparent); -webkit-mask-image: linear-gradient(90deg, #000, rgb(0 0 0 / .6) 50%, transparent); }
-  .band.r { left: auto; mask-image: linear-gradient(270deg, #000, rgb(0 0 0 / .6) 50%, transparent); -webkit-mask-image: linear-gradient(270deg, #000, rgb(0 0 0 / .6) 50%, transparent); }
-  .band > span { position: absolute; inset: 0; width: 300px; filter: blur(1.5px) saturate(1.45) contrast(1.1); transform: scaleX(1.55); opacity: .72; }
-  .band.l > span { transform-origin: left center; background-position: 4px 0; }
-  .band.r > span { left: auto; right: 0; transform-origin: right center; background-position: -96px 0; }
-  .fringe { width: 30px; mix-blend-mode: screen; }
-  .fringe.l { right: auto; background: linear-gradient(90deg, rgb(255 120 120 / .24), rgb(255 120 120 / .08) 46%, transparent); }
-  .fringe.r { left: auto; background: linear-gradient(270deg, rgb(120 150 255 / .26), rgb(120 150 255 / .08) 46%, transparent); }
-  .sheen { background: linear-gradient(105deg, rgb(255 255 255 / .3) 0%, rgb(255 255 255 / .06) 38%, rgb(126 203 255 / .12) 62%, rgb(255 255 255 / .22) 100%); }
-  .glow { border-radius: inherit; box-shadow: 0 0 14px 2px rgb(255 255 255 / .34) inset, 0 -12px 22px -14px rgb(47 168 79 / .55) inset; }
-
-  .content { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 16px; height: 100%; box-sizing: border-box; }
-  .portal-title { margin: 0; font-size: 24px; line-height: 1.08; }
-  .mini-well {
-    display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 10px;
-    background: rgb(252 253 249 / .9);
-    box-shadow: 0 0 0 1px rgb(90 120 100 / .32), 0 1px 0 rgb(255 255 255 / .85),
-      0 6px 10px -7px rgb(20 40 26 / .6) inset, 0 -4px 8px -6px rgb(20 40 26 / .4) inset;
-  }
-  .body-text { font-size: 14px; line-height: 1.4; }
-  .soon {
-    display: grid; place-items: center; min-height: 150px;
-    font: 500 12px/1 'IBM Plex Mono', monospace; letter-spacing: .12em; color: #0f2a1b;
-    text-shadow: 0 1px 0 rgb(255 255 255 / .8);
-  }
-  .portal.empty { opacity: .75; }
-  a.portal { transition: transform .18s; }
-  a.portal:hover { transform: translateY(-3px); }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tags li {
-    font: 500 11px/1 'IBM Plex Mono', monospace;
-    padding: 5px 7px; border-radius: 6px;
-    background: #fffdf4; border: 1px solid rgb(47 168 79 / .35);
-  }
-
   @media (max-width: 720px) {
     main { margin-top: 28px; }
     .card { --tab-w: 148px; --tab-h: 44px; --rim: 8px; }
@@ -288,7 +199,6 @@ const icons: Record<string, string> = {
     .well { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
     .winter, .info, .about, .mountain { grid-column: 1; }
     .winter { max-width: 220px; }
-    .cards { grid-template-columns: 1fr; }
   }
-  @media (prefers-reduced-motion: reduce) { a.portal:hover, .pill:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .pill:hover { transform: none; } }
 </style>
