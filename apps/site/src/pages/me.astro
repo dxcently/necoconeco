@@ -95,8 +95,9 @@ const icons: Record<string, string> = {
                       for (let n = 1; n <= text.length; n++) { nm.textContent = text.slice(0, n); await wait(80); }
                       await wait(next ? 420 : 0);
                     }
-                    await wait(2200);
+                    await wait(250);
                     caret.classList.add('done');
+                    caret.addEventListener('transitionend', () => caret.remove(), { once: true });
                   })();
                 })();
               </script>
@@ -239,9 +240,9 @@ const icons: Record<string, string> = {
   h1 .nm.glass-name { font: 400 36px/1.1 'Prosto One', sans-serif; }
   .caret {
     width: 2px; height: 34px; margin-left: 3px; background: #10271a;
-    animation: blink 1s steps(1) infinite; transition: opacity .4s;
+    animation: blink 1s steps(1) infinite; transition: opacity .3s;
   }
-  .caret.done { opacity: 0; }
+  .caret.done { opacity: 0; animation: none; }
   @keyframes blink { 50% { visibility: hidden; } }
   .pill {
     position: absolute; bottom: 22px; right: 22px; z-index: 1;
