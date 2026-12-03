@@ -1,31 +1,43 @@
 ---
 import '../styles/global.css';
+import { catIcon, tint } from '../lib/favicon';
 
 const me = {
   name: 'Khoa Ho',
-  handle: '@dxcently',
+  resume: '/me/khoa-ho-resume.pdf',
   tagline: 'Computer Science undergrad and aspiring engineer. Helping to shape the world through open source.',
   school: 'B.A. Computer Science · Florida Atlantic University',
-  minors: 'Minors in Cybersecurity and Artificial Intelligence · expected 2027',
-  roles: [
-    'Student Assistant Web Developer / Designer, FAU',
-    'Officer & Webmaster, FAU Cybersecurity Club',
+  minors: 'Minors in Cybersecurity and Artificial Intelligence',
+  beliefs: [
+    'Loving yourself',
+    'That which makes life worth living is whatever that keeps you from killing yourself',
+    'God is an everlasting search for a never ending',
+    'If you would be a star, you must shine for them none the less!',
   ],
-  languages: 'English · Vietnamese · Japanese (beginner)',
   links: [
-    { label: 'email', href: 'mailto:ho_khoa@pm.me', text: 'ho_khoa@pm.me' },
-    { label: 'github', href: 'https://github.com/dxcently', text: 'github.com/dxcently' },
-    { label: 'linkedin', href: 'https://www.linkedin.com/in/khoa-ho-9820a3350', text: 'in/khoa-ho' },
+    { icon: 'email', href: 'mailto:ho_khoa@pm.me', text: 'ho_khoa@pm.me' },
+    { icon: 'github', href: 'https://github.com/dxcently', text: 'github.com/dxcently' },
+    { icon: 'linkedin', href: 'https://www.linkedin.com/in/khoa-ho-9820a3350', text: 'in/khoa-ho' },
   ],
-  projects: [
-    {
-      title: 'Minerva — FAU CSC cyber range',
-      body: 'Authentik SSO, Caddy redirects, Headscale mesh. NixOS nodes deploy themselves from git via comin.',
-      tags: ['authentik', 'caddy', 'headscale', 'nixos', 'comin'],
-      href: 'https://minerva-csc.club',
-    },
-  ],
-  slots: 2,
+};
+
+const flower = String.raw`      __/)
+   .-(__(=:
+|\ |    \)
+\ ||
+ \||
+  \|
+   |`;
+
+const cat = String.raw` ^ ^
+(´･ω･)
+/   ⌒ヽ
+(人__つ_つ`;
+
+const icons: Record<string, string> = {
+  email: '<rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  github: '<path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/>',
+  linkedin: '<rect x="1.5" y="1.5" width="21" height="21" rx="3.5" fill="currentColor"/><path fill="#fffdf4" d="M5.6 9.6h2.9V18H5.6zM7.05 5.4a1.65 1.65 0 110 3.3 1.65 1.65 0 010-3.3zM10.3 9.6h2.75v1.15h.04c.38-.72 1.32-1.48 2.72-1.48 2.9 0 3.44 1.9 3.44 4.38V18h-2.86v-3.83c0-.92-.02-2.1-1.28-2.1-1.28 0-1.48 1-1.48 2.03V18H10.3z"/>',
 };
 ---
 <html lang="en">
@@ -34,44 +46,99 @@ const me = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{me.name} · necoconeco</title>
     <meta name="description" content={me.tagline} />
+    <link rel="icon" type="image/svg+xml" href={catIcon(tint.green)} />
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&amp;family=Press+Start+2P&amp;family=Bungee&amp;family=Silkscreen&amp;family=Fredoka:wght@700&amp;family=VT323&amp;family=Geo&amp;family=Prosto+One&amp;family=Monoton&amp;display=swap&amp;text=Khoa%20Ho" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic&amp;display=swap&amp;text=%E2%8C%92%E3%83%BD%E4%BA%BA%E3%81%A4" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geo&family=IBM+Plex+Mono:wght@500&family=Nunito+Sans:wght@400;700;900&display=swap" rel="stylesheet" />
   </head>
   <body>
     <main>
-      <div class="tab"><span class="glass-text">about me</span></div>
-      <section class="panel">
-        <img class="photo winter" src="/me/winter.webp" width="384" height="384" alt={`${me.name} in a fur-hooded coat`} />
-        <div class="well info">
-          <h1>{me.name}</h1>
-          <p class="handle">{me.handle}</p>
-          <p>{me.school}</p>
-          <p class="dim">{me.minors}</p>
-          <ul class="links">
-            {me.links.map((l) => <li><span class="label">{l.label}</span><a href={l.href}>{l.text}</a></li>)}
-          </ul>
-        </div>
+      <div class="card">
+        <div class="silhouette" aria-hidden="true"><i class="g-tab"></i><i class="g-fillet"></i><i class="g-body"></i></div>
 
-        <div class="well about">
-          <p class="lead">{me.tagline}</p>
-          <ul class="roles">{me.roles.map((r) => <li>{r}</li>)}</ul>
-          <p class="dim"><span class="label">speaks</span>{me.languages}</p>
-        </div>
-        <img class="photo mountain" src="/me/mountain.webp" width="1200" height="878" loading="lazy" alt={`${me.name} on a mountain overlook`} />
+        <div class="tab"><span class="glass-text">about me</span></div>
 
-        <div class="cards">
-          {me.projects.map((p) => (
-            <a class="card" href={p.href}>
-              <h2>{p.title}</h2>
-              <p>{p.body}</p>
-              <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+        <section class="body">
+          <div class="well">
+            <a class="pill" href={me.resume} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              resume (PDF)
             </a>
-          ))}
-          {Array.from({ length: me.slots }, () => <div class="card slot">coming soon</div>)}
-        </div>
-      </section>
+            <img class="photo winter" src="/me/winter.webp" width="384" height="384" alt={`${me.name} in a fur-hooded coat`} />
+            <div class="info">
+              <h1 id="name">{me.name}</h1>
+              <script is:inline>
+                (() => {
+                  const fonts = ["'Comic Sans MS', 'Comic Neue'", "'Press Start 2P'", 'Bungee', 'Silkscreen', 'Fredoka', 'VT323', 'Geo', "'Prosto One'", 'Monoton', 'glass'];
+                  const pick = fonts[Math.floor(Math.random() * fonts.length)];
+                  const name = document.getElementById('name');
+                  if (pick === 'glass') name.classList.add('glass-text', 'glass-name');
+                  else name.style.fontFamily = pick + ', sans-serif';
+                })();
+              </script>
+              <p>{me.school}</p>
+              <p class="dim">{me.minors}</p>
+              <ul class="links">
+                {me.links.map((l) => (
+                  <li><a href={l.href}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" set:html={icons[l.icon]} /><span>{l.text}</span></a></li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="about">
+              <p class="lead">Hello!</p>
+              <p>My name is Khoa (pronounced like <em>Qua</em>-lity). Welcome to my about me page! (^▽^)</p>
+              <p>I am currently 22 years old, and I was born in Ho Chi Minh, Vietnam <svg class="flag" viewBox="0 0 30 20" width="21" height="14" role="img" aria-label="Vietnam flag"><rect width="30" height="20" rx="2" fill="#da251d"/><polygon fill="#ff0" points="15.00,4.00 16.35,8.15 20.71,8.15 17.18,10.71 18.53,14.85 15.00,12.29 11.47,14.85 12.82,10.71 9.29,8.15 13.65,8.15"/></svg>. I moved to the States around when I was 7 and have been a Floridian since. I have many things I am particularly passionate about notably philosophy, love, anddd computers!</p>
+              <p>I've been passionate about technology and computers ever since I was young, experimenting in the early days taking apart random old electronics. Today, I'm proud to say I own a fully functional homelab. Managed using NixOS maintained with agents, with a full CI/CD pipeline. It's not much, but it's mine! Along with computers, I'm also pretty particular with design and visuals, blending unique elements with practical functionality. Currently, I am working part time as an Assistant Web Developer / Designer at FAU. Aspiring creator, engineer, and lover of all :^)</p>
+              <div class="doodle" aria-hidden="true"><pre class="flower">{flower}</pre><pre class="cat">{cat}</pre></div>
+            </div>
+            <div class="side">
+              <span class="sticker" aria-hidden="true">/ᐠ - ˕ -マ Ⳋ ⋆˚❀˖°</span>
+              <img class="photo" src="/me/mountain.webp" width="1200" height="878" loading="lazy" alt={`${me.name} on a mountain overlook`} />
+              <p class="lead small">Some things I hold belief in:</p>
+              <ul class="beliefs">{me.beliefs.map((b) => <li>{b}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="glass" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="erode" radius="1" result="inner" />
+        <feComposite in="SourceAlpha" in2="inner" operator="out" result="edge" />
+        <feFlood flood-color="#fff" flood-opacity=".7" />
+        <feComposite in2="edge" operator="in" result="rim" />
+        <feFlood flood-color="#fff" flood-opacity=".3" />
+        <feComposite in2="SourceAlpha" operator="in" result="fill" />
+        <feGaussianBlur in="SourceAlpha" stdDeviation="12" />
+        <feOffset dy="12" result="blur" />
+        <feFlood flood-color="rgb(35 60 40)" flood-opacity=".38" />
+        <feComposite in2="blur" operator="in" />
+        <feComposite in2="SourceAlpha" operator="out" result="shadow" />
+        <feMerge><feMergeNode in="shadow" /><feMergeNode in="fill" /><feMergeNode in="rim" /></feMerge>
+      </filter>
+    </svg>
+    <script>
+      // The design sheet's parallax: glass-cut text slides its tile with the
+      // pointer while the wallpaper drifts the other way.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const root = document.documentElement.style;
+        let frame = 0;
+        addEventListener('pointermove', (e) => {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => {
+            const nx = e.clientX / innerWidth - 0.5;
+            const ny = e.clientY / innerHeight - 0.5;
+            root.setProperty('--np-tx', `${(nx * 22).toFixed(2)}px`);
+            root.setProperty('--np-ty', `${(ny * 14).toFixed(2)}px`);
+            document.body.style.backgroundPosition = `${(nx * -7).toFixed(2)}px ${(ny * -5).toFixed(2)}px`;
+          });
+        }, { passive: true });
+      }
+    </script>
   </body>
 </html>
 
@@ -83,107 +150,126 @@ const me = {
     color: #10271a;
     font-family: 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;
   }
-  main { max-width: 880px; margin: 56px auto 48px; padding: 0 16px; }
+  main { max-width: 880px; margin: 48px auto; padding: 0 16px; }
+
+  .card { --tab-w: 172px; --tab-h: 50px; --rim: 10px; position: relative; }
+
+  /* One glass silhouette: tab, concave fillet and body are opaque shapes,
+     and the SVG filter turns their union into fill + rim + outer shadow,
+     so no seam is drawn where the tab meets the body. */
+  .silhouette { position: absolute; inset: 0; filter: url(#glass); }
+  .silhouette i { position: absolute; background: #fff; }
+  .g-tab { left: 0; top: 0; width: var(--tab-w); height: calc(var(--tab-h) + 2px); border-radius: 16px 16px 0 0; }
+  .g-fillet {
+    left: var(--tab-w); top: calc(var(--tab-h) - 14px); width: 14px; height: 14px;
+    background: radial-gradient(circle at 100% 0, transparent 13.5px, #fff 14px) !important;
+  }
+  .g-body { left: 0; right: 0; top: var(--tab-h); bottom: 0; border-radius: 0 18px 18px 18px; }
 
   .tab {
-    display: inline-block;
-    padding: 10px 22px 6px;
-    border-radius: 16px 16px 0 0;
-    background: rgb(255 255 255 / .28);
-    box-shadow: 0 0 0 1px rgb(255 255 255 / .62) inset, 0 1px 0 rgb(255 255 255 / .5) inset;
-    backdrop-filter: blur(2px);
+    position: relative;
+    width: var(--tab-w); height: var(--tab-h);
+    display: grid; place-items: center;
   }
   .glass-text {
-    font: 400 34px/1.05 'Geo', sans-serif;
+    font: 400 34px/1 'Geo', sans-serif;
     color: transparent;
-    background: url(/wallpapers/azumanga_tile.png) -34px -8px / 448px 330px repeat;
+    background: url(/wallpapers/azumanga_tile.png) calc(-34px + var(--np-tx, 0px)) calc(-8px + var(--np-ty, 0px)) / 448px 330px repeat;
     -webkit-background-clip: text;
     background-clip: text;
     filter: saturate(1.35) brightness(.68) drop-shadow(0 1px 0 rgb(255 255 255 / .95)) drop-shadow(0 -1px 1px rgb(16 44 26 / .6));
   }
 
-  .panel {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 20px;
-    padding: 24px;
-    border-radius: 0 20px 20px 20px;
-    background: rgb(255 255 255 / .28);
-    box-shadow: 0 0 0 1px rgb(255 255 255 / .62) inset, 0 18px 34px -12px rgb(35 60 40 / .45), 0 2px 6px rgb(35 60 40 / .2);
-    backdrop-filter: blur(2px);
-  }
+  .body { position: relative; padding: var(--rim); display: grid; gap: var(--rim); }
 
   .well {
-    background: rgb(255 253 244 / .92);
-    border-radius: 14px;
-    padding: 18px 20px;
-    box-shadow: inset 0 2px 4px rgb(35 60 40 / .18), inset 0 -1px 0 rgb(255 255 255 / .9);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px 24px;
+    padding: 22px;
+    border-radius: 12px;
+    background:
+      radial-gradient(130% 110% at 50% -6%, rgb(30 55 35 / .16) 0%, rgb(30 55 35 / .05) 26%, rgb(30 55 35 / 0) 46%),
+      radial-gradient(130% 110% at 50% 106%, rgb(30 55 35 / .1) 0%, rgb(30 55 35 / 0) 40%),
+      rgb(252 253 249 / .92);
+    box-shadow:
+      0 0 0 1px rgb(90 120 100 / .32),
+      0 1px 0 rgb(255 255 255 / .85),
+      0 8px 12px -8px rgb(20 40 26 / .7) inset,
+      0 -5px 9px -6px rgb(20 40 26 / .45) inset,
+      7px 0 10px -9px rgb(20 40 26 / .5) inset,
+      -7px 0 10px -9px rgb(20 40 26 / .5) inset;
   }
   .well p { margin: 4px 0; line-height: 1.45; }
 
   .photo {
-    width: 100%;
-    height: auto;
-    border-radius: 16px;
-    box-shadow: 0 0 0 3px rgb(255 255 255 / .85), 0 10px 22px -8px rgb(35 60 40 / .5);
+    width: 100%; height: auto;
+    box-shadow: 0 8px 16px -6px rgb(20 40 26 / .45);
   }
+  .winter   { grid-column: 1 / 5; }
+  .info     { grid-column: 5 / 13; align-self: center; }
+  .about    { grid-column: 1 / 8; }
+  .side     { grid-column: 8 / 13; }
 
-  .winter { grid-column: 1 / 5; align-self: start; }
-  .info   { grid-column: 5 / 13; align-self: start; }
-  .about  { grid-column: 1 / 8; align-self: center; }
-  .mountain { grid-column: 8 / 13; margin-top: -24px; }
-  .cards  { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-
-  h1 { margin: 0; font: 900 30px/1.1 'Nunito Sans', sans-serif; }
-  .handle { font: 500 13px/1 'IBM Plex Mono', monospace; color: #3d6b4c; margin-bottom: 10px !important; }
+  h1 { margin: 0 0 10px; font: 700 32px/1.1 'Comic Sans MS', 'Comic Neue', sans-serif; }
+  h1.glass-name { font: 400 36px/1.1 'Prosto One', sans-serif; }
+  .pill {
+    position: absolute; bottom: 22px; right: 22px; z-index: 1;
+    display: inline-flex; align-items: center; gap: 7px;
+    font: 700 13px/1 'Nunito Sans', sans-serif; letter-spacing: .04em; color: #0a3b56; text-decoration: none;
+    padding: 10px 16px; border-radius: 999px;
+    background:
+      radial-gradient(112% 78% at 50% 2%, rgb(255 255 255 / 1) 0%, rgb(255 255 255 / .96) 42%, rgb(255 255 255 / .35) 62%, rgb(255 255 255 / 0) 74%),
+      linear-gradient(180deg, #f2f9fe 0%, #dcecf8 46%, #c6dcee 93%, #eaf5fd 100%);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 1) inset, 0 6px 8px -5px rgb(255 255 255 / .95) inset,
+      0 -5px 7px -4px rgb(120 150 170 / .35) inset, 0 0 0 1px rgb(178 190 198 / .55), 0 3px 8px rgb(20 60 80 / .28);
+    transition: box-shadow 180ms ease, transform 180ms ease, filter 180ms ease;
+  }
+  .pill:hover {
+    transform: translateY(-1px); filter: brightness(1.03);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 1) inset, 0 6px 8px -5px rgb(255 255 255 / .95) inset,
+      0 -5px 7px -4px rgb(120 150 170 / .35) inset, 0 0 0 1px rgb(190 225 245 / .95),
+      0 4px 10px rgb(20 60 80 / .26), 0 0 16px 3px rgb(201 240 255 / .85);
+  }
+  .pill:active { transform: translateY(1px); filter: none; }
   .dim { color: #3d5a46; font-size: 14px; }
   .lead { font-size: 18px; font-weight: 700; }
-  .label {
-    display: inline-block; min-width: 64px; margin-right: 8px;
-    font: 500 11px/1 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #5b7d66;
-  }
   ul { list-style: none; margin: 0; padding: 0; }
-  .links { margin-top: 12px; }
-  .links li { margin: 6px 0; }
-  .roles { margin: 10px 0; }
-  .roles li { margin: 4px 0; padding-left: 14px; position: relative; }
-  .roles li::before { content: '◆'; position: absolute; left: 0; font-size: 9px; top: 5px; color: #2fa84f; }
+  .links li { margin: 7px 0; }
+  .links a { display: inline-flex; align-items: center; gap: 10px; }
+  .links svg { flex: none; color: #2b5a3c; }
+  .about p { margin: 0 0 10px; }
+  .sticker {
+    display: block; margin: 0 0 2px 0; white-space: nowrap;
+    font: 500 13px/16px 'IBM Plex Mono', 'BIZ UDGothic', system-ui, 'Segoe UI Historic', 'Segoe UI Symbol', sans-serif;
+    color: rgb(61 90 70 / .45);
+  }
+  .flag { display: inline-block; vertical-align: -2px; border-radius: 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
+  .about { display: flex; flex-direction: column; }
+  .doodle {
+    display: flex; align-items: flex-end; margin: auto 0 0; padding-top: 24px;
+    color: rgb(61 90 70 / .45);
+  }
+  .doodle pre { margin: 0; font: 500 13px/16px 'IBM Plex Mono', 'BIZ UDGothic', monospace; }
+  .flower { width: 11ch; flex: none; }
+  .doodle .cat { margin-left: -6ch; }
+  .well .lead.small { font-size: 15px; margin: 18px 0 6px; }
+  .beliefs { margin: 6px 0 0; }
+  .beliefs li { margin: 4px 0; padding-left: 14px; position: relative; }
+  .beliefs li::before { content: '◆'; position: absolute; left: 0; font-size: 9px; top: 5px; color: #2fa84f; }
   a { color: #1c5a32; text-decoration-color: rgb(28 90 50 / .35); text-underline-offset: 3px; }
 
-  .card {
-    display: block;
-    padding: 16px;
-    border-radius: 14px;
-    background: rgb(255 253 244 / .9);
-    box-shadow: 0 0 0 1px rgb(255 255 255 / .8) inset, 0 8px 18px -8px rgb(35 60 40 / .45);
-    text-decoration: none;
-    color: inherit;
-  }
-  a.card:hover { transform: translateY(-2px); transition: transform .15s; }
-  .card h2 { margin: 0 0 6px; font: 400 21px/1.1 'Geo', sans-serif; }
-  .card p { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tags li {
-    font: 500 11px/1 'IBM Plex Mono', monospace;
-    padding: 5px 7px; border-radius: 6px;
-    background: #fffdf4; border: 1px solid rgb(47 168 79 / .35);
-  }
-  .slot {
-    display: grid; place-items: center; min-height: 120px;
-    background: rgb(255 255 255 / .18);
-    border: 2px dashed rgb(255 255 255 / .8);
-    box-shadow: none;
-    font: 500 12px/1 'IBM Plex Mono', monospace; letter-spacing: .1em; color: #2b4a35;
-  }
-
   @media (max-width: 720px) {
-    main { margin-top: 32px; }
-    .panel { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
-    .winter, .info, .about, .mountain, .cards { grid-column: 1; }
+    main { margin-top: 28px; }
+    .card { --tab-w: 148px; --tab-h: 44px; --rim: 8px; }
+    .tab .glass-text { font-size: 28px; }
+    .well { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
+    .winter, .info, .about, .side { grid-column: 1; }
     .winter { max-width: 220px; }
-    .mountain { margin-top: 0; }
-    .cards { grid-template-columns: 1fr; }
-    .glass-text { font-size: 28px; }
+    .pill { position: static; justify-self: end; order: 1; }
   }
-  @media (prefers-reduced-motion: reduce) { a.card:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .pill:hover { transform: none; } }
 </style>
