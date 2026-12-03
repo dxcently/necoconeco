@@ -6,12 +6,13 @@ const me = {
   handle: '@dxcently',
   tagline: 'Computer Science undergrad and aspiring engineer. Helping to shape the world through open source.',
   school: 'B.A. Computer Science · Florida Atlantic University',
-  minors: 'Minors in Cybersecurity and Artificial Intelligence · expected 2027',
-  roles: [
-    'Student Assistant Web Developer / Designer, FAU',
-    'Officer & Webmaster, FAU Cybersecurity Club',
+  minors: 'Minors in Cybersecurity and Artificial Intelligence',
+  beliefs: [
+    'Loving yourself',
+    'That which makes life worth living is whatever that keeps you from killing yourself',
+    'God is an everlasting search for a never ending',
+    'If you would be a star, you must shine for them none the less!',
   ],
-  languages: 'English · Vietnamese · Japanese (beginner)',
   links: [
     { label: 'email', href: 'mailto:ho_khoa@pm.me', text: 'ho_khoa@pm.me' },
     { label: 'github', href: 'https://github.com/dxcently', text: 'github.com/dxcently' },
@@ -59,9 +60,13 @@ const me = {
             </div>
 
             <div class="about">
-              <p class="lead">{me.tagline}</p>
-              <ul class="roles">{me.roles.map((r) => <li>{r}</li>)}</ul>
-              <p class="dim"><span class="label">speaks</span>{me.languages}</p>
+              <p class="lead">Hello!</p>
+              <p>My name is Khoa (pronounced like Qua-lity). Welcome to my home on the net! (^▽^)</p>
+              <p>I am currently 22 years old, and I was born in Ho Chi Minh, Vietnam 🇻🇳. I moved to the States around when I was 7 and have been a Floridian since. I say I hate this place, but truthfully I am a Floridian at heart and it's my home.</p>
+              <p>I have many things I am particularly passionate about notably philosophy, love, anddd computers!</p>
+              <p>I've been passionate about technology and computers ever since I was young, experimenting in the early days taking apart random old electronics. I've always been close to art, and love to blend intriguing visual elements with practical functionality. Currently, I am working part time as an Assistant Web Developer / Designer at FAU. Aspiring creator, engineer, and lover of all :^)</p>
+              <p class="lead small">Some things I hold belief in:</p>
+              <ul class="beliefs">{me.beliefs.map((b) => <li>{b}</li>)}</ul>
             </div>
             <img class="photo mountain" src="/me/mountain.webp" width="1200" height="878" loading="lazy" alt={`${me.name} on a mountain overlook`} />
           </div>
@@ -179,9 +184,11 @@ const me = {
   ul { list-style: none; margin: 0; padding: 0; }
   .links { margin-top: 12px; }
   .links li { margin: 6px 0; }
-  .roles { margin: 10px 0; }
-  .roles li { margin: 4px 0; padding-left: 14px; position: relative; }
-  .roles li::before { content: '◆'; position: absolute; left: 0; font-size: 9px; top: 5px; color: #2fa84f; }
+  .about p { margin: 0 0 10px; }
+  .lead.small { font-size: 15px; margin-top: 14px; }
+  .beliefs { margin: 6px 0 0; }
+  .beliefs li { margin: 4px 0; padding-left: 14px; position: relative; }
+  .beliefs li::before { content: '◆'; position: absolute; left: 0; font-size: 9px; top: 5px; color: #2fa84f; }
   a { color: #1c5a32; text-decoration-color: rgb(28 90 50 / .35); text-underline-offset: 3px; }
 
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--rim); }
