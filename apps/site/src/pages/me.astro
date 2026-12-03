@@ -185,7 +185,7 @@ const icons: Record<string, string> = {
 
   h1 { margin: 0 0 10px; font: 900 30px/1.1 'Nunito Sans', sans-serif; }
   .pill {
-    position: absolute; top: 22px; right: 22px; z-index: 1;
+    position: absolute; bottom: 22px; right: 22px; z-index: 1;
     display: inline-flex; align-items: center; gap: 7px;
     font: 700 13px/1 'Nunito Sans', sans-serif; letter-spacing: .04em; color: #0a3b56; text-decoration: none;
     padding: 10px 16px; border-radius: 999px;
@@ -233,7 +233,7 @@ const icons: Record<string, string> = {
     .well { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
     .winter, .info, .about, .side { grid-column: 1; }
     .winter { max-width: 220px; }
-    .pill { position: static; justify-self: start; grid-row: 2; }
+    .pill { position: static; justify-self: end; order: 1; }
   }
   @media (prefers-reduced-motion: reduce) { .pill:hover { transform: none; } }
 </style>
