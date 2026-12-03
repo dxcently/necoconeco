@@ -67,10 +67,12 @@ const icons: Record<string, string> = {
               <p>I am currently 22 years old, and I was born in Ho Chi Minh, Vietnam 🇻🇳. I moved to the States around when I was 7 and have been a Floridian since.</p>
               <p>I have many things I am particularly passionate about notably philosophy, love, anddd computers!</p>
               <p>I've been passionate about technology and computers ever since I was young, experimenting in the early days taking apart random old electronics. I've always been close to art, and love to blend intriguing visual elements with practical functionality. Currently, I am working part time as an Assistant Web Developer / Designer at FAU. Aspiring creator, engineer, and lover of all :^)</p>
+            </div>
+            <div class="side">
+              <img class="photo" src="/me/mountain.webp" width="1200" height="878" loading="lazy" alt={`${me.name} on a mountain overlook`} />
               <p class="lead small">Some things I hold belief in:</p>
               <ul class="beliefs">{me.beliefs.map((b) => <li>{b}</li>)}</ul>
             </div>
-            <img class="photo mountain" src="/me/mountain.webp" width="1200" height="878" loading="lazy" alt={`${me.name} on a mountain overlook`} />
           </div>
         </section>
       </div>
@@ -162,8 +164,8 @@ const icons: Record<string, string> = {
   }
   .winter   { grid-column: 1 / 5; }
   .info     { grid-column: 5 / 13; align-self: center; }
-  .about    { grid-column: 1 / 8; align-self: center; }
-  .mountain { grid-column: 8 / 13; }
+  .about    { grid-column: 1 / 8; }
+  .side     { grid-column: 8 / 13; }
 
   h1 { margin: 0 0 10px; font: 900 30px/1.1 'Nunito Sans', sans-serif; }
   .pill {
@@ -188,7 +190,7 @@ const icons: Record<string, string> = {
   .links a { display: inline-flex; align-items: center; gap: 10px; }
   .links svg { flex: none; color: #2b5a3c; }
   .about p { margin: 0 0 10px; }
-  .lead.small { font-size: 15px; margin-top: 14px; }
+  .lead.small { font-size: 15px; margin: 18px 0 6px; }
   .beliefs { margin: 6px 0 0; }
   .beliefs li { margin: 4px 0; padding-left: 14px; position: relative; }
   .beliefs li::before { content: '◆'; position: absolute; left: 0; font-size: 9px; top: 5px; color: #2fa84f; }
@@ -199,7 +201,7 @@ const icons: Record<string, string> = {
     .card { --tab-w: 148px; --tab-h: 44px; --rim: 8px; }
     .tab .glass-text { font-size: 28px; }
     .well { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
-    .winter, .info, .about, .mountain { grid-column: 1; }
+    .winter, .info, .about, .side { grid-column: 1; }
     .winter { max-width: 220px; }
     .pill { position: static; justify-self: start; grid-row: 2; }
   }
