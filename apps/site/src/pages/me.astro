@@ -47,7 +47,7 @@ const icons: Record<string, string> = {
     <title>{me.name} · necoconeco</title>
     <meta name="description" content={me.tagline} />
     <link rel="icon" type="image/svg+xml" href={catIcon(tint.green)} />
-    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&amp;family=Pacifico&amp;family=Press+Start+2P&amp;family=Bungee&amp;family=Lobster&amp;family=Silkscreen&amp;family=Fredoka:wght@700&amp;family=Caveat:wght@700&amp;family=VT323&amp;family=Shrikhand&amp;family=Geo&amp;family=Prosto+One&amp;family=Monoton&amp;display=swap&amp;text=Khoa%20Ho" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&amp;family=Press+Start+2P&amp;family=Bungee&amp;family=Silkscreen&amp;family=Fredoka:wght@700&amp;family=VT323&amp;family=Geo&amp;family=Prosto+One&amp;family=Monoton&amp;display=swap&amp;text=Khoa%20Ho" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic&amp;display=swap&amp;text=%E2%8C%92%E3%83%BD%E4%BA%BA%E3%81%A4" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -71,8 +71,11 @@ const icons: Record<string, string> = {
               <h1 id="name">{me.name}</h1>
               <script is:inline>
                 (() => {
-                  const fonts = ["'Comic Sans MS', 'Comic Neue'", 'Pacifico', "'Press Start 2P'", 'Bungee', 'Lobster', 'Silkscreen', 'Fredoka', 'Caveat', 'VT323', 'Shrikhand', 'Geo', "'Prosto One'", 'Monoton'];
-                  document.getElementById('name').style.fontFamily = fonts[Math.floor(Math.random() * fonts.length)] + ', cursive';
+                  const fonts = ["'Comic Sans MS', 'Comic Neue'", "'Press Start 2P'", 'Bungee', 'Silkscreen', 'Fredoka', 'VT323', 'Geo', "'Prosto One'", 'Monoton', 'glass'];
+                  const pick = fonts[Math.floor(Math.random() * fonts.length)];
+                  const name = document.getElementById('name');
+                  if (pick === 'glass') name.classList.add('glass-text', 'glass-name');
+                  else name.style.fontFamily = pick + ', sans-serif';
                 })();
               </script>
               <p>{me.school}</p>
@@ -209,7 +212,8 @@ const icons: Record<string, string> = {
   .about    { grid-column: 1 / 8; }
   .side     { grid-column: 8 / 13; }
 
-  h1 { margin: 0 0 10px; font: 700 32px/1.1 'Comic Sans MS', 'Comic Neue', cursive; }
+  h1 { margin: 0 0 10px; font: 700 32px/1.1 'Comic Sans MS', 'Comic Neue', sans-serif; }
+  h1.glass-name { font: 400 36px/1.1 'Prosto One', sans-serif; }
   .pill {
     position: absolute; bottom: 22px; right: 22px; z-index: 1;
     display: inline-flex; align-items: center; gap: 7px;
