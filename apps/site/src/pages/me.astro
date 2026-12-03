@@ -111,6 +111,24 @@ const icons: Record<string, string> = {
         <feMerge><feMergeNode in="shadow" /><feMergeNode in="fill" /><feMergeNode in="rim" /></feMerge>
       </filter>
     </svg>
+    <script>
+      // The design sheet's parallax: glass-cut text slides its tile with the
+      // pointer while the wallpaper drifts the other way.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const root = document.documentElement.style;
+        let frame = 0;
+        addEventListener('pointermove', (e) => {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => {
+            const nx = e.clientX / innerWidth - 0.5;
+            const ny = e.clientY / innerHeight - 0.5;
+            root.setProperty('--np-tx', `${(nx * 22).toFixed(2)}px`);
+            root.setProperty('--np-ty', `${(ny * 14).toFixed(2)}px`);
+            document.body.style.backgroundPosition = `${(nx * -7).toFixed(2)}px ${(ny * -5).toFixed(2)}px`;
+          });
+        }, { passive: true });
+      }
+    </script>
   </body>
 </html>
 
@@ -146,7 +164,7 @@ const icons: Record<string, string> = {
   .glass-text {
     font: 400 34px/1 'Geo', sans-serif;
     color: transparent;
-    background: url(/wallpapers/azumanga_tile.png) -34px -8px / 448px 330px repeat;
+    background: url(/wallpapers/azumanga_tile.png) calc(-34px + var(--np-tx, 0px)) calc(-8px + var(--np-ty, 0px)) / 448px 330px repeat;
     -webkit-background-clip: text;
     background-clip: text;
     filter: saturate(1.35) brightness(.68) drop-shadow(0 1px 0 rgb(255 255 255 / .95)) drop-shadow(0 -1px 1px rgb(16 44 26 / .6));
