@@ -41,7 +41,7 @@ const me = {
   <body>
     <main>
       <div class="card">
-        <div class="glass" aria-hidden="true"><i class="g-tab"></i><i class="g-fillet"></i><i class="g-body"></i></div>
+        <div class="silhouette" aria-hidden="true"><i class="g-tab"></i><i class="g-fillet"></i><i class="g-body"></i></div>
 
         <div class="tab"><span class="glass-text">about me</span></div>
 
@@ -114,8 +114,8 @@ const me = {
   /* One glass silhouette: tab, concave fillet and body are opaque shapes,
      and the SVG filter turns their union into fill + rim + outer shadow,
      so no seam is drawn where the tab meets the body. */
-  .glass { position: absolute; inset: 0; filter: url(#glass); }
-  .glass i { position: absolute; background: #fff; }
+  .silhouette { position: absolute; inset: 0; filter: url(#glass); }
+  .silhouette i { position: absolute; background: #fff; }
   .g-tab { left: 0; top: 0; width: var(--tab-w); height: calc(var(--tab-h) + 2px); border-radius: 16px 16px 0 0; }
   .g-fillet {
     left: var(--tab-w); top: calc(var(--tab-h) - 14px); width: 14px; height: 14px;
