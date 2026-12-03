@@ -40,38 +40,62 @@ const me = {
   </head>
   <body>
     <main>
-      <div class="tab"><span class="glass-text">about me</span></div>
-      <section class="panel">
-        <img class="photo winter" src="/me/winter.webp" width="384" height="384" alt={`${me.name} in a fur-hooded coat`} />
-        <div class="well info">
-          <h1>{me.name}</h1>
-          <p class="handle">{me.handle}</p>
-          <p>{me.school}</p>
-          <p class="dim">{me.minors}</p>
-          <ul class="links">
-            {me.links.map((l) => <li><span class="label">{l.label}</span><a href={l.href}>{l.text}</a></li>)}
-          </ul>
-        </div>
+      <div class="card">
+        <div class="glass" aria-hidden="true"><i class="g-tab"></i><i class="g-fillet"></i><i class="g-body"></i></div>
 
-        <div class="well about">
-          <p class="lead">{me.tagline}</p>
-          <ul class="roles">{me.roles.map((r) => <li>{r}</li>)}</ul>
-          <p class="dim"><span class="label">speaks</span>{me.languages}</p>
-        </div>
-        <img class="photo mountain" src="/me/mountain.webp" width="1200" height="878" loading="lazy" alt={`${me.name} on a mountain overlook`} />
+        <div class="tab"><span class="glass-text">about me</span></div>
 
-        <div class="cards">
-          {me.projects.map((p) => (
-            <a class="card" href={p.href}>
-              <h2>{p.title}</h2>
-              <p>{p.body}</p>
-              <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
-            </a>
-          ))}
-          {Array.from({ length: me.slots }, () => <div class="card slot">coming soon</div>)}
-        </div>
-      </section>
+        <section class="body">
+          <div class="well">
+            <img class="photo winter" src="/me/winter.webp" width="384" height="384" alt={`${me.name} in a fur-hooded coat`} />
+            <div class="info">
+              <h1>{me.name}</h1>
+              <p class="handle">{me.handle}</p>
+              <p>{me.school}</p>
+              <p class="dim">{me.minors}</p>
+              <ul class="links">
+                {me.links.map((l) => <li><span class="label">{l.label}</span><a href={l.href}>{l.text}</a></li>)}
+              </ul>
+            </div>
+
+            <div class="about">
+              <p class="lead">{me.tagline}</p>
+              <ul class="roles">{me.roles.map((r) => <li>{r}</li>)}</ul>
+              <p class="dim"><span class="label">speaks</span>{me.languages}</p>
+            </div>
+            <img class="photo mountain" src="/me/mountain.webp" width="1200" height="878" loading="lazy" alt={`${me.name} on a mountain overlook`} />
+          </div>
+
+          <div class="cards">
+            {me.projects.map((p) => (
+              <a class="card-p" href={p.href}>
+                <h2>{p.title}</h2>
+                <p>{p.body}</p>
+                <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+              </a>
+            ))}
+            {Array.from({ length: me.slots }, () => <div class="card-p slot">coming soon</div>)}
+          </div>
+        </section>
+      </div>
     </main>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="glass" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="erode" radius="1" result="inner" />
+        <feComposite in="SourceAlpha" in2="inner" operator="out" result="edge" />
+        <feFlood flood-color="#fff" flood-opacity=".7" />
+        <feComposite in2="edge" operator="in" result="rim" />
+        <feFlood flood-color="#fff" flood-opacity=".3" />
+        <feComposite in2="SourceAlpha" operator="in" result="fill" />
+        <feGaussianBlur in="SourceAlpha" stdDeviation="12" />
+        <feOffset dy="12" result="blur" />
+        <feFlood flood-color="rgb(35 60 40)" flood-opacity=".38" />
+        <feComposite in2="blur" operator="in" />
+        <feComposite in2="SourceAlpha" operator="out" result="shadow" />
+        <feMerge><feMergeNode in="shadow" /><feMergeNode in="fill" /><feMergeNode in="rim" /></feMerge>
+      </filter>
+    </svg>
   </body>
 </html>
 
@@ -83,18 +107,29 @@ const me = {
     color: #10271a;
     font-family: 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;
   }
-  main { max-width: 880px; margin: 56px auto 48px; padding: 0 16px; }
+  main { max-width: 880px; margin: 48px auto; padding: 0 16px; }
+
+  .card { --tab-w: 172px; --tab-h: 50px; --rim: 10px; position: relative; }
+
+  /* One glass silhouette: tab, concave fillet and body are opaque shapes,
+     and the SVG filter turns their union into fill + rim + outer shadow,
+     so no seam is drawn where the tab meets the body. */
+  .glass { position: absolute; inset: 0; filter: url(#glass); }
+  .glass i { position: absolute; background: #fff; }
+  .g-tab { left: 0; top: 0; width: var(--tab-w); height: calc(var(--tab-h) + 2px); border-radius: 16px 16px 0 0; }
+  .g-fillet {
+    left: var(--tab-w); top: calc(var(--tab-h) - 14px); width: 14px; height: 14px;
+    background: radial-gradient(circle at 100% 0, transparent 13.5px, #fff 14px) !important;
+  }
+  .g-body { left: 0; right: 0; top: var(--tab-h); bottom: 0; border-radius: 0 18px 18px 18px; }
 
   .tab {
-    display: inline-block;
-    padding: 10px 22px 6px;
-    border-radius: 16px 16px 0 0;
-    background: rgb(255 255 255 / .28);
-    box-shadow: 0 0 0 1px rgb(255 255 255 / .62) inset, 0 1px 0 rgb(255 255 255 / .5) inset;
-    backdrop-filter: blur(2px);
+    position: relative;
+    width: var(--tab-w); height: var(--tab-h);
+    display: grid; place-items: center;
   }
   .glass-text {
-    font: 400 34px/1.05 'Geo', sans-serif;
+    font: 400 34px/1 'Geo', sans-serif;
     color: transparent;
     background: url(/wallpapers/azumanga_tile.png) -34px -8px / 448px 330px repeat;
     -webkit-background-clip: text;
@@ -102,37 +137,36 @@ const me = {
     filter: saturate(1.35) brightness(.68) drop-shadow(0 1px 0 rgb(255 255 255 / .95)) drop-shadow(0 -1px 1px rgb(16 44 26 / .6));
   }
 
-  .panel {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 20px;
-    padding: 24px;
-    border-radius: 0 20px 20px 20px;
-    background: rgb(255 255 255 / .28);
-    box-shadow: 0 0 0 1px rgb(255 255 255 / .62) inset, 0 18px 34px -12px rgb(35 60 40 / .45), 0 2px 6px rgb(35 60 40 / .2);
-    backdrop-filter: blur(2px);
-  }
+  .body { position: relative; padding: var(--rim); display: grid; gap: var(--rim); }
 
   .well {
-    background: rgb(255 253 244 / .92);
-    border-radius: 14px;
-    padding: 18px 20px;
-    box-shadow: inset 0 2px 4px rgb(35 60 40 / .18), inset 0 -1px 0 rgb(255 255 255 / .9);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px 24px;
+    padding: 22px;
+    border-radius: 12px;
+    background:
+      radial-gradient(130% 110% at 50% -6%, rgb(30 55 35 / .16) 0%, rgb(30 55 35 / .05) 26%, rgb(30 55 35 / 0) 46%),
+      radial-gradient(130% 110% at 50% 106%, rgb(30 55 35 / .1) 0%, rgb(30 55 35 / 0) 40%),
+      rgb(252 253 249 / .92);
+    box-shadow:
+      0 0 0 1px rgb(90 120 100 / .32),
+      0 1px 0 rgb(255 255 255 / .85),
+      0 8px 12px -8px rgb(20 40 26 / .7) inset,
+      0 -5px 9px -6px rgb(20 40 26 / .45) inset,
+      7px 0 10px -9px rgb(20 40 26 / .5) inset,
+      -7px 0 10px -9px rgb(20 40 26 / .5) inset;
   }
   .well p { margin: 4px 0; line-height: 1.45; }
 
   .photo {
-    width: 100%;
-    height: auto;
-    border-radius: 16px;
-    box-shadow: 0 0 0 3px rgb(255 255 255 / .85), 0 10px 22px -8px rgb(35 60 40 / .5);
+    width: 100%; height: auto; border-radius: 10px;
+    box-shadow: 0 0 0 1px rgb(90 120 100 / .32), 0 0 0 4px #fff, 0 8px 16px -6px rgb(20 40 26 / .45);
   }
-
-  .winter { grid-column: 1 / 5; align-self: start; }
-  .info   { grid-column: 5 / 13; align-self: start; }
-  .about  { grid-column: 1 / 8; align-self: center; }
-  .mountain { grid-column: 8 / 13; margin-top: -24px; }
-  .cards  { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .winter   { grid-column: 1 / 5; }
+  .info     { grid-column: 5 / 13; align-self: center; }
+  .about    { grid-column: 1 / 8; align-self: center; }
+  .mountain { grid-column: 8 / 13; }
 
   h1 { margin: 0; font: 900 30px/1.1 'Nunito Sans', sans-serif; }
   .handle { font: 500 13px/1 'IBM Plex Mono', monospace; color: #3d6b4c; margin-bottom: 10px !important; }
@@ -150,18 +184,16 @@ const me = {
   .roles li::before { content: '◆'; position: absolute; left: 0; font-size: 9px; top: 5px; color: #2fa84f; }
   a { color: #1c5a32; text-decoration-color: rgb(28 90 50 / .35); text-underline-offset: 3px; }
 
-  .card {
-    display: block;
-    padding: 16px;
-    border-radius: 14px;
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--rim); }
+  .card-p {
+    display: block; padding: 16px; border-radius: 12px;
     background: rgb(255 253 244 / .9);
     box-shadow: 0 0 0 1px rgb(255 255 255 / .8) inset, 0 8px 18px -8px rgb(35 60 40 / .45);
-    text-decoration: none;
-    color: inherit;
+    text-decoration: none; color: inherit;
   }
-  a.card:hover { transform: translateY(-2px); transition: transform .15s; }
-  .card h2 { margin: 0 0 6px; font: 400 21px/1.1 'Geo', sans-serif; }
-  .card p { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
+  a.card-p:hover { transform: translateY(-2px); transition: transform .15s; }
+  .card-p h2 { margin: 0 0 6px; font: 400 21px/1.1 'Geo', sans-serif; }
+  .card-p p { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tags li {
     font: 500 11px/1 'IBM Plex Mono', monospace;
@@ -177,13 +209,13 @@ const me = {
   }
 
   @media (max-width: 720px) {
-    main { margin-top: 32px; }
-    .panel { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
-    .winter, .info, .about, .mountain, .cards { grid-column: 1; }
-    .winter { max-width: 220px; }
-    .mountain { margin-top: 0; }
-    .cards { grid-template-columns: 1fr; }
+    main { margin-top: 28px; }
+    .card { --tab-w: 148px; --tab-h: 44px; --rim: 8px; }
     .glass-text { font-size: 28px; }
+    .well { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
+    .winter, .info, .about, .mountain { grid-column: 1; }
+    .winter { max-width: 220px; }
+    .cards { grid-template-columns: 1fr; }
   }
-  @media (prefers-reduced-motion: reduce) { a.card:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { a.card-p:hover { transform: none; } }
 </style>
