@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import { tint } from '../lib/favicon';
 import { getCollection } from 'astro:content';
 const projects = await getCollection('projects');
 ---
-<Base title="projects">
+<Base title="projects" icon={tint.blue}>
   <ul class="grid gap-4 md:grid-cols-2">
     {projects.map((p) => (
       <li id={p.id} class="glass p-4">

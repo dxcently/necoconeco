@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { tint } from '../../lib/favicon';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -8,7 +9,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Base title={post.data.title}>
+<Base title={post.data.title} icon={tint.pink}>
   <article class="glass prose max-w-none p-6">
     <h1>{post.data.title}</h1>
     <Content />

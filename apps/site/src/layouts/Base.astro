@@ -1,13 +1,15 @@
 ---
 import '../styles/global.css';
-interface Props { title: string }
-const { title } = Astro.props;
+import { catIcon, tint } from '../lib/favicon';
+interface Props { title: string; icon?: string }
+const { title, icon = tint.green } = Astro.props;
 ---
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · necoconeco</title>
+    <link rel="icon" type="image/svg+xml" href={catIcon(icon)} />
   </head>
   <body class="min-h-dvh bg-gradient-to-b from-sky-aero via-sky-pale to-grass-aero text-slate-900 font-sans">
     <nav class="glass mx-auto mt-4 flex w-fit gap-6 px-6 py-2 text-sm">

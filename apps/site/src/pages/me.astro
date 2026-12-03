@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { catIcon, tint } from '../lib/favicon';
 
 const me = {
   name: 'Khoa Ho',
@@ -45,7 +46,7 @@ const icons: Record<string, string> = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{me.name} · necoconeco</title>
     <meta name="description" content={me.tagline} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={catIcon(tint.green)} />
     <link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic&amp;display=swap&amp;text=%E2%8C%92%E3%83%BD%E4%BA%BA%E3%81%A4" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -195,10 +196,16 @@ const icons: Record<string, string> = {
     box-shadow:
       0 1px 0 rgb(255 255 255 / 1) inset, 0 6px 8px -5px rgb(255 255 255 / .95) inset,
       0 -5px 7px -4px rgb(120 150 170 / .35) inset, 0 0 0 1px rgb(178 190 198 / .55), 0 3px 8px rgb(20 60 80 / .28);
-    transition: box-shadow .18s, transform .18s;
+    transition: box-shadow 180ms ease, transform 180ms ease, filter 180ms ease;
   }
-  .pill:hover { transform: translateY(-1px); box-shadow: 0 1px 0 #fff inset, 0 6px 8px -5px rgb(255 255 255 / .95) inset, 0 -5px 7px -4px rgb(120 150 170 / .35) inset, 0 0 0 1px rgb(150 170 185 / .7), 0 6px 14px rgb(20 60 80 / .3); }
-  .pill:active { transform: translateY(1px); }
+  .pill:hover {
+    transform: translateY(-1px); filter: brightness(1.03);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 1) inset, 0 6px 8px -5px rgb(255 255 255 / .95) inset,
+      0 -5px 7px -4px rgb(120 150 170 / .35) inset, 0 0 0 1px rgb(190 225 245 / .95),
+      0 4px 10px rgb(20 60 80 / .26), 0 0 16px 3px rgb(201 240 255 / .85);
+  }
+  .pill:active { transform: translateY(1px); filter: none; }
   .dim { color: #3d5a46; font-size: 14px; }
   .lead { font-size: 18px; font-weight: 700; }
   ul { list-style: none; margin: 0; padding: 0; }
