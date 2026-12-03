@@ -45,13 +45,13 @@ const icons: Record<string, string> = {
 
         <section class="body">
           <div class="well">
+            <a class="pill" href={me.resume} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              resume (PDF)
+            </a>
             <img class="photo winter" src="/me/winter.webp" width="384" height="384" alt={`${me.name} in a fur-hooded coat`} />
             <div class="info">
               <h1>{me.name}</h1>
-              <a class="pill" href={me.resume} target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                resume (PDF)
-              </a>
               <p>{me.school}</p>
               <p class="dim">{me.minors}</p>
               <ul class="links">
@@ -136,6 +136,7 @@ const icons: Record<string, string> = {
   .body { position: relative; padding: var(--rim); display: grid; gap: var(--rim); }
 
   .well {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     gap: 20px 24px;
@@ -164,9 +165,10 @@ const icons: Record<string, string> = {
   .about    { grid-column: 1 / 8; align-self: center; }
   .mountain { grid-column: 8 / 13; }
 
-  h1 { margin: 0; font: 900 30px/1.1 'Nunito Sans', sans-serif; }
+  h1 { margin: 0 0 10px; font: 900 30px/1.1 'Nunito Sans', sans-serif; }
   .pill {
-    display: inline-flex; align-items: center; gap: 7px; margin: 10px 0 12px;
+    position: absolute; top: 22px; right: 22px; z-index: 1;
+    display: inline-flex; align-items: center; gap: 7px;
     font: 700 13px/1 'Nunito Sans', sans-serif; letter-spacing: .04em; color: #0a3b56; text-decoration: none;
     padding: 10px 16px; border-radius: 999px;
     background:
@@ -199,6 +201,7 @@ const icons: Record<string, string> = {
     .well { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
     .winter, .info, .about, .mountain { grid-column: 1; }
     .winter { max-width: 220px; }
+    .pill { position: static; justify-self: start; grid-row: 2; }
   }
   @media (prefers-reduced-motion: reduce) { .pill:hover { transform: none; } }
 </style>
