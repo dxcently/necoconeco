@@ -68,14 +68,37 @@ const icons: Record<string, string> = {
             </a>
             <img class="photo winter" src="/me/winter.webp" width="384" height="384" alt={`${me.name} in a fur-hooded coat`} />
             <div class="info">
-              <h1 id="name">{me.name}</h1>
+              <h1 id="name" aria-label={me.name}><span class="nm glass-text glass-name" aria-hidden="true">{me.name}</span><span class="caret" aria-hidden="true"></span></h1>
               <script is:inline>
                 (() => {
-                  const fonts = ["'Comic Sans MS', 'Comic Neue'", "'Press Start 2P'", 'Bungee', 'Silkscreen', 'Fredoka', 'VT323', 'Geo', "'Prosto One'", 'Monoton', 'glass'];
-                  const pick = fonts[Math.floor(Math.random() * fonts.length)];
-                  const name = document.getElementById('name');
-                  if (pick === 'glass') name.classList.add('glass-text', 'glass-name');
-                  else name.style.fontFamily = pick + ', sans-serif';
+                  // Types the name out in a few random fonts, deleting it each time,
+                  // and lands on the glass style. Without JS the glass name just sits there.
+                  const nm = document.querySelector('#name .nm');
+                  const caret = document.querySelector('#name .caret');
+                  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { caret.remove(); return; }
+                  const fonts = ["'Comic Sans MS', 'Comic Neue'", "'Press Start 2P'", 'Bungee', 'Silkscreen', 'Fredoka', 'VT323', 'Geo', "'Prosto One'", 'Monoton']
+                    .sort(() => Math.random() - 0.5).slice(0, 5);
+                  const text = nm.textContent;
+                  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+                  const style = (font) => {
+                    nm.classList.toggle('glass-text', !font);
+                    nm.classList.toggle('glass-name', !font);
+                    nm.style.fontFamily = font ? font + ', sans-serif' : '';
+                  };
+                  style(fonts[0]);
+                  (async () => {
+                    await wait(500);
+                    for (const next of [...fonts.slice(1), null]) {
+                      for (let n = text.length; n >= 0; n--) { nm.textContent = text.slice(0, n); await wait(45); }
+                      style(next);
+                      await wait(140);
+                      for (let n = 1; n <= text.length; n++) { nm.textContent = text.slice(0, n); await wait(80); }
+                      await wait(next ? 420 : 0);
+                    }
+                    await wait(250);
+                    caret.classList.add('done');
+                    caret.addEventListener('transitionend', () => caret.remove(), { once: true });
+                  })();
                 })();
               </script>
               <p>{me.school}</p>
@@ -212,8 +235,15 @@ const icons: Record<string, string> = {
   .about    { grid-column: 1 / 8; }
   .side     { grid-column: 8 / 13; }
 
-  h1 { margin: 0 0 10px; font: 700 32px/1.1 'Comic Sans MS', 'Comic Neue', sans-serif; }
-  h1.glass-name { font: 400 36px/1.1 'Prosto One', sans-serif; }
+  h1 { display: flex; align-items: center; height: 46px; margin: 0 0 10px; }
+  h1 .nm { font: 700 32px/1.1 'Comic Sans MS', 'Comic Neue', sans-serif; white-space: pre; }
+  h1 .nm.glass-name { font: 400 36px/1.1 'Prosto One', sans-serif; }
+  .caret {
+    width: 2px; height: 34px; margin-left: 3px; background: #10271a;
+    animation: blink 1s steps(1) infinite; transition: opacity .3s;
+  }
+  .caret.done { opacity: 0; animation: none; }
+  @keyframes blink { 50% { visibility: hidden; } }
   .pill {
     position: absolute; bottom: 22px; right: 22px; z-index: 1;
     display: inline-flex; align-items: center; gap: 7px;
