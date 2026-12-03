@@ -47,7 +47,7 @@ const icons: Record<string, string> = {
     <title>{me.name} · necoconeco</title>
     <meta name="description" content={me.tagline} />
     <link rel="icon" type="image/svg+xml" href={catIcon(tint.green)} />
-    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&amp;display=swap&amp;text=Khoa%20Ho" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&amp;family=Pacifico&amp;family=Press+Start+2P&amp;family=Bungee&amp;family=Lobster&amp;family=Silkscreen&amp;family=Fredoka:wght@700&amp;family=Caveat:wght@700&amp;family=VT323&amp;family=Shrikhand&amp;family=Geo&amp;family=Prosto+One&amp;family=Monoton&amp;display=swap&amp;text=Khoa%20Ho" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic&amp;display=swap&amp;text=%E2%8C%92%E3%83%BD%E4%BA%BA%E3%81%A4" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -68,7 +68,13 @@ const icons: Record<string, string> = {
             </a>
             <img class="photo winter" src="/me/winter.webp" width="384" height="384" alt={`${me.name} in a fur-hooded coat`} />
             <div class="info">
-              <h1>{me.name}</h1>
+              <h1 id="name">{me.name}</h1>
+              <script is:inline>
+                (() => {
+                  const fonts = ["'Comic Sans MS', 'Comic Neue'", 'Pacifico', "'Press Start 2P'", 'Bungee', 'Lobster', 'Silkscreen', 'Fredoka', 'Caveat', 'VT323', 'Shrikhand', 'Geo', "'Prosto One'", 'Monoton'];
+                  document.getElementById('name').style.fontFamily = fonts[Math.floor(Math.random() * fonts.length)] + ', cursive';
+                })();
+              </script>
               <p>{me.school}</p>
               <p class="dim">{me.minors}</p>
               <ul class="links">
