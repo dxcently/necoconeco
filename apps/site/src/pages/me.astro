@@ -84,7 +84,7 @@ const icons: Record<string, string> = {
               <div class="doodle" aria-hidden="true"><pre class="flower">{flower}</pre><pre class="cat">{cat}</pre></div>
             </div>
             <div class="side">
-              <span class="sticker">/ᐠ - ˕ -マ Ⳋ ⋆˚❀˖°</span>
+              <span class="sticker" aria-hidden="true">/ᐠ - ˕ -マ Ⳋ ⋆˚❀˖°</span>
               <img class="photo" src="/me/mountain.webp" width="1200" height="878" loading="lazy" alt={`${me.name} on a mountain overlook`} />
               <p class="lead small">Some things I hold belief in:</p>
               <ul class="beliefs">{me.beliefs.map((b) => <li>{b}</li>)}</ul>
@@ -181,7 +181,7 @@ const icons: Record<string, string> = {
   .winter   { grid-column: 1 / 5; }
   .info     { grid-column: 5 / 13; align-self: center; }
   .about    { grid-column: 1 / 8; }
-  .side     { grid-column: 8 / 13; position: relative; }
+  .side     { grid-column: 8 / 13; }
 
   h1 { margin: 0 0 10px; font: 900 30px/1.1 'Nunito Sans', sans-serif; }
   .pill {
@@ -207,11 +207,9 @@ const icons: Record<string, string> = {
   .links svg { flex: none; color: #2b5a3c; }
   .about p { margin: 0 0 10px; }
   .sticker {
-    position: absolute; top: -14px; left: -10px; z-index: 1; transform: rotate(-4deg);
-    padding: 5px 10px; border-radius: 8px; white-space: nowrap;
-    font: 400 14px/1.2 system-ui, 'Segoe UI Symbol', 'Segoe UI Historic', 'Noto Sans Coptic', 'Noto Sans Canadian Aboriginal', sans-serif;
-    color: #2b4a35; background: #fffdf4;
-    box-shadow: 0 0 0 1px rgb(90 120 100 / .32), 0 4px 10px -4px rgb(20 40 26 / .45);
+    display: block; margin: 0 0 4px 2px; white-space: nowrap;
+    font: 500 13px/16px 'IBM Plex Mono', 'BIZ UDGothic', system-ui, 'Segoe UI Historic', 'Segoe UI Symbol', sans-serif;
+    color: rgb(61 90 70 / .45);
   }
   .flag { display: inline-block; vertical-align: -2px; border-radius: 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
   .about { display: flex; flex-direction: column; }
