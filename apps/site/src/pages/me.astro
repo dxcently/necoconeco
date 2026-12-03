@@ -5,7 +5,7 @@ import { catIcon, tint } from '../lib/favicon';
 const me = {
   name: 'Khoa Ho',
   resume: '/me/khoa-ho-resume.pdf',
-  tagline: 'Computer Science undergrad and aspiring engineer. Helping to shape the world through open source.',
+  blurb: 'Welcome to my about me page! (^▽^)',
   school: 'B.A. Computer Science · Florida Atlantic University',
   minors: 'Minors in Cybersecurity and Artificial Intelligence',
   beliefs: [
@@ -45,7 +45,12 @@ const icons: Record<string, string> = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{me.name} · necoconeco</title>
-    <meta name="description" content={me.tagline} />
+    <meta name="description" content={me.blurb} />
+    <meta property="og:title" content={`${me.name} · necoconeco`} />
+    <meta property="og:description" content={me.blurb} />
+    <meta property="og:url" content="https://necoconeco.net/me/" />
+    <meta property="og:type" content="profile" />
+    <meta name="theme-color" content="#4fae5e" />
     <link rel="icon" type="image/svg+xml" href={catIcon(tint.green)} />
     <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&amp;family=Press+Start+2P&amp;family=Bungee&amp;family=Silkscreen&amp;family=Fredoka:wght@700&amp;family=VT323&amp;family=Geo&amp;family=Prosto+One&amp;family=Monoton&amp;display=swap&amp;text=Khoa%20Ho" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic&amp;display=swap&amp;text=%E2%8C%92%E3%83%BD%E4%BA%BA%E3%81%A4" rel="stylesheet" />
