@@ -14,6 +14,7 @@ Startpage / blog / portfolio. Frutiger-aero glass, a playable piano in the middl
 ## Design
 - [[wiki/design/piano-portals|design/piano-portals]] — the piano ↔ portal interaction model
 - [[wiki/design/aesthetic|design/aesthetic]] — Frutiger aero direction, tokens, what goes to Claude Design
+- [[wiki/design/portal-panel|design/portal-panel]] — design sheet: glass panels, NC25 controller, nav bar, portal cards
 
 ## Architecture
 - [[wiki/architecture/monorepo|architecture/monorepo]] — Bun workspace layout: apps/site, packages/{glass,piano,config}, tools/obsidian-bridge, docs/
